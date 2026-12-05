@@ -77,6 +77,7 @@ final readonly class DeleteTagAction
 
                 foreach ($kids as $kid) {
                     $oldPrefix = TagPath::subtreePrefix($kid);
+                    $oldDepth = (int) $kid->depth;
                     $kid->forceFill([
                         'parent_id' => $parent?->getKey(),
                         'path' => TagPath::under($parent),
@@ -84,7 +85,8 @@ final readonly class DeleteTagAction
                         'position' => TagStore::position($kid->type, $kid->scope_key, $parent, null, $kid),
                     ])->save();
 
-                    $rewrite->execute($kid, $oldPrefix, -1);
+                    // `-1` under a live grandparent, more when it is trashed and the kid becomes a root.
+                    $rewrite->execute($kid, $oldPrefix, (int) $kid->depth - $oldDepth);
                 }
             }
 

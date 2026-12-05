@@ -6,6 +6,14 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 
 ## Unreleased
 
+### Fixed
+
+- Deleting a tag with `TagChildren::Reparent` while its parent is trashed shifts the moved subtree by the real depth change, so grandchildren keep correct depths.
+
+### Changed
+
+- The type-definition messages take `:extend` and `:overrides` placeholders (filled with `Tags::extend()` and `tags.overrides`), so the Rust twin shares the lines.
+
 ## 2.2.0 - 2026-11-21
 
 ### Added

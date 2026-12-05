@@ -201,6 +201,18 @@ test('delete_reparent_moves_children_up', function (): void {
         ->and($rock->fresh()?->position)->toBe(1);
 });
 
+test('reparenting_under_a_trashed_grandparent_keeps_the_subtree_depths', function (): void {
+    $cool = $this->genres->make('Cool')->under($this->bebop)->create();
+    $this->music->delete(); // a plain delete leaves live children under a trashed tag
+
+    $this->genres->delete($this->jazz, TagChildren::Reparent);
+
+    expect($this->bebop->fresh()?->path)->toBe('/')
+        ->and($this->bebop->fresh()?->depth)->toBe(1)
+        ->and($cool->fresh()?->path)->toBe('/'.$this->bebop->getKey().'/')
+        ->and($cool->fresh()?->depth)->toBe(2);
+});
+
 test('delete_cascade_trashes_the_subtree', function (): void {
     $article = Article::query()->create();
     $article->syncTags($this->bebop, 'genre');
