@@ -20,7 +20,7 @@ final class InvalidTagTypeException extends TagsException
 
     public static function frozen(string $type): self
     {
-        return new self(Messages::get('messages.invalid_type.frozen', ['type' => $type]));
+        return new self(Messages::get('messages.invalid_type.frozen', ['type' => $type, ...TagTypeAlreadyDefinedException::HOWTO]));
     }
 
     public static function rule(string $type, string $rule): self

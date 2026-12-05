@@ -405,3 +405,10 @@ it('keeps every builder rule chainable', function (): void {
         ->and($resolved->on)->toBe([Note::class])
         ->and($resolved->isSingle())->toBeFalse();
 });
+
+test('the_type_messages_name_the_php_api', function (): void {
+    expect(TagTypeAlreadyDefinedException::twice('genre', 'a', 'b')->getMessage())
+        ->toContain('Tags::extend()')->toContain('tags.overrides')
+        ->and(InvalidTagTypeException::frozen('genre')->getMessage())
+        ->toContain('Tags::extend()')->toContain('tags.overrides');
+});
